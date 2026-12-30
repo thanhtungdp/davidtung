@@ -69,6 +69,27 @@ export function SimpleView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* 40-second intro, autoplays muted */}
+      <section className="container-x pb-16">
+        <Reveal>
+          <h2 className="display text-[1.85rem] sm:text-4xl">{s.videoTitle}</h2>
+          <div className="mt-6 overflow-hidden rounded-[1.75rem] border border-line bg-neutral-950 shadow-2xl">
+            <video
+              className="aspect-video w-full"
+              src={`/simple/intro-${locale}.mp4`}
+              poster={`/simple/intro-${locale}.webp`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+            />
+          </div>
+          <p className="mt-3 text-sm text-subtle">{s.videoNote}</p>
+        </Reveal>
+      </section>
+
       {/* Pillars */}
       <section className="container-x pb-16">
         <Stagger className="grid gap-4 md:grid-cols-3">

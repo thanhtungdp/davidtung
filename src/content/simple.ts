@@ -25,6 +25,8 @@ export type SimplePage = {
   install: string;
   book: string;
   heroAlt: string;
+  videoTitle: string;
+  videoNote: string;
   pillars: { title: string; body: string }[];
   replaceTitle: string;
   replaceBody: string;
@@ -70,6 +72,8 @@ export const simplePage: Record<Locale, SimplePage> = {
     install: "Cài lên máy chủ của bạn",
     book: "Đặt lịch tư vấn",
     heroAlt: "Nhóm chat nơi bot gửi bảng báo giá, và điện thoại hiện bot xin duyệt",
+    videoTitle: "Xem Simple trong 40 giây.",
+    videoNote: "Video tự phát không tiếng. Bấm biểu tượng loa để nghe.",
     pillars: [
       { title: "Bot là thành viên", body: "Có tên, có mặt, có việc. Ai cũng gọi được bằng @, cả nhóm cùng thấy bot làm và cùng nhận kết quả." },
       { title: "Người quyết định", body: "Bot dừng lại trước việc rủi ro. Chỉ người được giao mới duyệt được, bot không tự cấp quyền cho mình." },
@@ -170,6 +174,8 @@ Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ 
     install: "Install on your server",
     book: "Book a call",
     heroAlt: "A group chat where a bot delivers a quote, and a phone showing the bot asking for approval",
+    videoTitle: "See Simple in 40 seconds.",
+    videoNote: "The video plays muted. Tap the speaker icon for sound.",
     pillars: [
       { title: "A bot is a member", body: "It has a name, a face and a job. Anyone can call it with @, and the whole group sees the work and the result." },
       { title: "People decide", body: "Bots stop before anything risky. Only the right people can approve, and a bot never grants itself access." },
