@@ -12,6 +12,33 @@ sudo /opt/simple/install.sh --domain ${domain} --prebuilt`;
 
 type Shot = { src: string; alt: string; title: string; body: string };
 
+export type UseCase = {
+  key: "services" | "farm" | "rice" | "bakery" | "agency" | "distribution" | "install";
+  industry: string;
+  teaser: string;
+  bot: { name: string; color: "orange" | "teal" | "pink" | "violet" | "blue" | "green"; shape: "round" | "square" | "hex" };
+  asker: string;
+  ask: string;
+  steps: string[];
+  result: string;
+  file?: string;
+  approval?: string;
+};
+
+export type UseCaseCopy = {
+  title: string;
+  lede: string;
+  open: string;
+  working: string;
+  done: string;
+  approve: string;
+  reject: string;
+  replay: string;
+  close: string;
+  waiting: string;
+  cases: UseCase[];
+};
+
 export type OrgSeat = { role: string; holder: string; bot?: boolean };
 export type OrgDept = { name: string; tint: "sky" | "orange" | "mint" | "lilac" | "butter"; seats: OrgSeat[] };
 export type OrgChartCopy = { live: string; draft: string; person: string; bot: string; message: string; call: string; top: OrgDept; departments: OrgDept[] };
@@ -26,7 +53,6 @@ export type SimplePage = {
   book: string;
   heroAlt: string;
   videoTitle: string;
-  videoNote: string;
   pillars: { title: string; body: string }[];
   replaceTitle: string;
   replaceBody: string;
@@ -34,6 +60,7 @@ export type SimplePage = {
   shotsTitle: string;
   shotsLede: string;
   shots: Shot[];
+  useCases: UseCaseCopy;
   orgTitle: string;
   orgBody: string;
   org: OrgChartCopy;
@@ -73,7 +100,6 @@ export const simplePage: Record<Locale, SimplePage> = {
     book: "Đặt lịch tư vấn",
     heroAlt: "Nhóm chat nơi bot gửi bảng báo giá, và điện thoại hiện bot xin duyệt",
     videoTitle: "Xem Simple trong 40 giây.",
-    videoNote: "Video tự phát không tiếng. Bấm biểu tượng loa để nghe.",
     pillars: [
       { title: "Bot là thành viên", body: "Có tên, có mặt, có việc. Ai cũng gọi được bằng @, cả nhóm cùng thấy bot làm và cùng nhận kết quả." },
       { title: "Người quyết định", body: "Bot dừng lại trước việc rủi ro. Chỉ người được giao mới duyệt được, bot không tự cấp quyền cho mình." },
@@ -92,6 +118,27 @@ export const simplePage: Record<Locale, SimplePage> = {
       { src: img("call", "vi"), alt: "Gọi thoại với bot", title: "Gọi thoại với bot", body: "Nói như gọi điện, cuộc gọi được lưu lại thành tin nhắn." },
       { src: img("topics", "vi"), alt: "Một nhóm chia thành nhiều chủ đề", title: "Chủ đề, trả lời nhanh, ghim", body: "Chia nhóm thành chủ đề như Telegram, vuốt để trả lời, bảng ghim cho cả nhóm." },
     ],
+    useCases: {
+      title: "Mỗi ngành một kiểu bot. Bấm để xem bot làm.",
+      lede: "Simple có sẵn mẫu bảng dữ liệu cho từng ngành. Chọn một ngành để xem bot nhận việc, làm từng bước và trả kết quả.",
+      open: "Xem bot làm",
+      working: "Đang làm",
+      done: "Xong",
+      approve: "Duyệt",
+      reject: "Sửa lại",
+      replay: "Xem lại",
+      close: "Đóng",
+      waiting: "Chờ duyệt",
+      cases: [
+        { key: "services", industry: "Dịch vụ B2B", teaser: "Báo giá gói dịch vụ trong một phút.", bot: { name: "Bot Báo Giá", color: "orange", shape: "square" }, asker: "Lan Anh", ask: "@Báo Giá làm báo giá gói bảo trì 12 tháng cho Công ty An Phát", steps: ["Đọc bảng Khách hàng: An Phát là khách quen", "Lấy bảng giá gói bảo trì", "Tính giảm giá khách quen", "Soạn file báo giá"], result: "Báo giá gói bảo trì 12 tháng cho An Phát đã xong.", file: "Bao-gia-An-Phat.xlsx", approval: "Gửi báo giá này cho An Phát?" },
+        { key: "farm", industry: "Nông sản", teaser: "Tổng sản lượng thu mua và giá bình quân mỗi ngày.", bot: { name: "Bot Thu Mua", color: "green", shape: "round" }, asker: "Quân", ask: "@Thu Mua hôm nay nhập bao nhiêu sầu riêng, giá bình quân bao nhiêu?", steps: ["Đọc phiếu nhập hôm nay", "Cộng sản lượng theo nhà vườn", "Tính giá bình quân", "So với hôm qua"], result: "Hôm nay nhập 4,2 tấn, giá bình quân 62.000 đ/kg, tăng 3 tấn so với hôm qua.", file: "Thu-mua-30-12.xlsx" },
+        { key: "rice", industry: "Xay xát gạo", teaser: "Biết ngay còn đủ hàng giao đơn lớn hay không.", bot: { name: "Bot Kho Hàng", color: "violet", shape: "hex" }, asker: "Hùng", ask: "@Kho Hàng còn đủ gạo ST25 để giao đơn 20 tấn tuần sau không?", steps: ["Đọc tồn kho ST25", "Trừ các đơn đang chờ giao", "Thấy thiếu 3 tấn", "Xem lịch xay của xưởng"], result: "Thiếu 3 tấn. Em đề xuất xay thêm ca tối thứ Năm.", approval: "Thêm ca xay tối thứ Năm?" },
+        { key: "bakery", industry: "Tiệm bánh", teaser: "Gom đơn bánh và lên lịch cho bếp.", bot: { name: "Bot Đặt Hàng", color: "pink", shape: "round" }, asker: "Tâm", ask: "@Đặt Hàng gom đơn bánh sinh nhật giao ngày mai", steps: ["Đọc đơn từ biểu mẫu đặt bánh", "Nhóm theo giờ giao", "Tính bột, kem cần dùng", "Lên lịch làm bánh cho bếp"], result: "Ngày mai có 18 đơn. Lịch bếp bắt đầu lúc 6 giờ sáng.", file: "Lich-bep-31-12.pdf" },
+        { key: "agency", industry: "Agency", teaser: "Lên lịch đăng bài và gửi khách duyệt.", bot: { name: "Bot Nội Dung", color: "blue", shape: "square" }, asker: "Hạnh", ask: "@Nội Dung lên lịch đăng bài tuần sau cho khách Minh Long", steps: ["Đọc brief của Minh Long", "Lấy lịch chiến dịch tháng 1", "Viết 5 bài nháp", "Ghép thành lịch đăng"], result: "Lịch đăng 5 bài tuần sau đã xong.", file: "Lich-dang-Minh-Long.xlsx", approval: "Gửi lịch này cho Minh Long duyệt?" },
+        { key: "distribution", industry: "Phân phối", teaser: "Nhắc công nợ quá hạn, đúng đại lý, đúng số.", bot: { name: "Bot Công Nợ", color: "teal", shape: "round" }, asker: "Minh Anh", ask: "@Công Nợ đại lý nào quá hạn trên 30 ngày?", steps: ["Đọc bảng công nợ", "Lọc quá hạn trên 30 ngày", "Soạn tin nhắc cho từng đại lý"], result: "Có 7 đại lý quá hạn. Em đã soạn sẵn 7 tin nhắc.", approval: "Gửi 7 tin nhắc công nợ?" },
+        { key: "install", industry: "Lắp đặt", teaser: "Xếp lịch thợ theo khu vực trong vài giây.", bot: { name: "Bot Điều Phối", color: "orange", shape: "hex" }, asker: "Lan Anh", ask: "@Điều Phối xếp lịch lắp máy lạnh ngày mai", steps: ["Đọc đơn cần lắp ngày mai", "Xem thợ rảnh theo khu vực", "Xếp tuyến đi ngắn nhất", "Soạn tin báo thợ và khách"], result: "12 điểm lắp, chia cho 4 thợ, mỗi thợ một tuyến.", file: "Lich-lap-31-12.xlsx", approval: "Gửi lịch cho thợ và khách?" },
+      ],
+    },
     orgTitle: "Sơ đồ đội ngũ: người và bot trên cùng một sơ đồ.",
     orgBody: "Vẽ bộ phận, đặt ghế cho người và cho bot. Bấm vào ai đang ngồi ghế là nhắn hoặc gọi được ngay. Sửa trên bản nháp, xong mới áp dụng cho cả công ty.",
     org: {
@@ -175,7 +222,6 @@ Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ 
     book: "Book a call",
     heroAlt: "A group chat where a bot delivers a quote, and a phone showing the bot asking for approval",
     videoTitle: "See Simple in 40 seconds.",
-    videoNote: "The video plays muted. Tap the speaker icon for sound.",
     pillars: [
       { title: "A bot is a member", body: "It has a name, a face and a job. Anyone can call it with @, and the whole group sees the work and the result." },
       { title: "People decide", body: "Bots stop before anything risky. Only the right people can approve, and a bot never grants itself access." },
@@ -194,6 +240,27 @@ Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ 
       { src: img("call", "en"), alt: "A voice call with a bot", title: "Voice calls with bots", body: "Talk like on the phone, and the call is kept as messages." },
       { src: img("topics", "en"), alt: "One group split into topics", title: "Topics, swipe to reply, pins", body: "Split a group into topics like Telegram, swipe to reply, and a shared board of pins." },
     ],
+    useCases: {
+      title: "A bot for every trade. Tap to watch it work.",
+      lede: "Simple comes with data templates for each industry. Pick one to watch a bot take the job, work step by step and hand back the result.",
+      open: "Watch the bot",
+      working: "Working",
+      done: "Done",
+      approve: "Approve",
+      reject: "Send back",
+      replay: "Replay",
+      close: "Close",
+      waiting: "Waiting for approval",
+      cases: [
+        { key: "services", industry: "B2B services", teaser: "A service quote in a minute.", bot: { name: "Quote Bot", color: "orange", shape: "square" }, asker: "Lan Anh", ask: "@Quote make a 12-month maintenance quote for An Phat Co.", steps: ["Read Customers: An Phat is a regular", "Get the maintenance price list", "Apply the regular-customer discount", "Write the quote file"], result: "The 12-month maintenance quote for An Phat is ready.", file: "Quote-An-Phat.xlsx", approval: "Send this quote to An Phat?" },
+        { key: "farm", industry: "Farm produce", teaser: "Daily purchase volume and average price.", bot: { name: "Buying Bot", color: "green", shape: "round" }, asker: "Quân", ask: "@Buying how much durian came in today, at what average price?", steps: ["Read today's intake slips", "Add up volume by farm", "Work out the average price", "Compare with yesterday"], result: "4.2 tonnes today at 62,000 VND/kg on average, 3 tonnes more than yesterday.", file: "Buying-30-12.xlsx" },
+        { key: "rice", industry: "Rice milling", teaser: "Know at once if stock covers a big order.", bot: { name: "Stock Bot", color: "violet", shape: "hex" }, asker: "Hùng", ask: "@Stock do we have enough ST25 rice for a 20-tonne order next week?", steps: ["Read ST25 stock", "Subtract orders waiting to ship", "Find a 3-tonne gap", "Check the mill schedule"], result: "We are 3 tonnes short. I suggest an extra evening shift on Thursday.", approval: "Add a Thursday evening milling shift?" },
+        { key: "bakery", industry: "Bakery", teaser: "Gather cake orders and plan the kitchen.", bot: { name: "Orders Bot", color: "pink", shape: "round" }, asker: "Tâm", ask: "@Orders gather tomorrow's birthday cake orders", steps: ["Read orders from the order form", "Group them by delivery time", "Work out flour and cream needed", "Plan the kitchen schedule"], result: "18 orders tomorrow. The kitchen starts at 6 AM.", file: "Kitchen-31-12.pdf" },
+        { key: "agency", industry: "Agency", teaser: "Plan next week's posts and send them for approval.", bot: { name: "Content Bot", color: "blue", shape: "square" }, asker: "Hạnh", ask: "@Content plan next week's posts for Minh Long", steps: ["Read Minh Long's brief", "Get the January campaign calendar", "Draft 5 posts", "Build the posting schedule"], result: "Next week's 5-post schedule is ready.", file: "Posts-Minh-Long.xlsx", approval: "Send this schedule to Minh Long for approval?" },
+        { key: "distribution", industry: "Distribution", teaser: "Chase overdue dealers with the right amounts.", bot: { name: "Receivables Bot", color: "teal", shape: "round" }, asker: "Minh Anh", ask: "@Receivables which dealers are more than 30 days overdue?", steps: ["Read the receivables table", "Filter over 30 days overdue", "Draft a reminder for each dealer"], result: "7 dealers are overdue. I drafted 7 reminders.", approval: "Send the 7 payment reminders?" },
+        { key: "install", industry: "Installation", teaser: "Schedule technicians by area in seconds.", bot: { name: "Dispatch Bot", color: "orange", shape: "hex" }, asker: "Lan Anh", ask: "@Dispatch schedule tomorrow's air-con installs", steps: ["Read tomorrow's install orders", "Check free technicians by area", "Plan the shortest routes", "Draft messages to technicians and customers"], result: "12 installs, split across 4 technicians, one route each.", file: "Installs-31-12.xlsx", approval: "Send the schedule to technicians and customers?" },
+      ],
+    },
     orgTitle: "Team chart: people and bots on one chart.",
     orgBody: "Draw departments and give seats to people and to bots. Tap whoever holds a seat to message or call them. Edit a draft, then publish it to the whole company.",
     org: {

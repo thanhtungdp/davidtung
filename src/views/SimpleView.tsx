@@ -7,6 +7,8 @@ import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Re
 import { Swoosh } from "@/components/motion/Swoosh";
 import { Tilt } from "@/components/motion/Tilt";
 import { OrgChartArt } from "@/components/mockups/OrgChartArt";
+import { FloatingBots, type FloatingBot } from "@/components/simple/FloatingBots";
+import { UseCases } from "@/components/simple/UseCases";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyBlock } from "@/components/ui/CopyBlock";
@@ -14,6 +16,20 @@ import { PromptPicker } from "@/components/ui/PromptPicker";
 
 const pillarIcons = [Bot, ShieldCheck, Server];
 const pillarTints = ["bg-tint-orange", "bg-tint-lilac", "bg-tint-mint"];
+const heroBots: FloatingBot[] = [
+  { color: "orange", shape: "square", mood: "working", size: 64, at: "right-[3%] top-28 sm:top-32 lg:right-[46%] lg:top-36", speed: 6, rotate: -6 },
+  { color: "teal", shape: "round", mood: "done", size: 52, at: "hidden sm:block right-[4%] bottom-10", speed: 8, rotate: 8 },
+  { color: "violet", shape: "hex", mood: "ask", size: 46, at: "hidden lg:block left-[2%] bottom-16", speed: 7, rotate: 6 },
+  { color: "pink", shape: "round", mood: "typing", size: 42, at: "hidden lg:block right-[2%] top-28", speed: 5.5, rotate: -10 },
+];
+const caseBots: FloatingBot[] = [
+  { color: "blue", shape: "square", mood: "idle", size: 48, at: "hidden md:block right-[4%] top-4", speed: 7, rotate: 8 },
+  { color: "green", shape: "round", mood: "typing", size: 40, at: "hidden lg:block right-[18%] top-16", speed: 6, rotate: -8 },
+];
+const installBots: FloatingBot[] = [
+  { color: "orange", shape: "round", mood: "working", size: 56, at: "hidden md:block right-[4%] top-0", speed: 6.5, rotate: -6 },
+  { color: "violet", shape: "hex", mood: "idle", size: 40, at: "hidden lg:block right-[16%] top-14", speed: 8, rotate: 10 },
+];
 const shotTints = ["bg-tint-orange", "bg-tint-sky", "bg-tint-lilac", "bg-tint-mint", "bg-tint-butter", "bg-tint-rose"];
 
 /** Simple product page: what it is, what it looks like, and a copy-paste install for an AI agent. */
@@ -27,6 +43,7 @@ export function SimpleView({ locale }: { locale: Locale }) {
       {/* Hero */}
       <section className="relative overflow-hidden pb-14 pt-24 sm:pt-36 lg:pt-40">
         <div className="grain absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,#000_15%,transparent_65%)]" aria-hidden="true" />
+        <FloatingBots bots={heroBots} className="z-10" />
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <Reveal>
@@ -86,7 +103,6 @@ export function SimpleView({ locale }: { locale: Locale }) {
               preload="metadata"
             />
           </div>
-          <p className="mt-3 text-sm text-subtle">{s.videoNote}</p>
         </Reveal>
       </section>
 
@@ -160,6 +176,16 @@ export function SimpleView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* Use cases by industry */}
+      <section className="container-x relative pt-12 sm:pt-24">
+        <FloatingBots bots={caseBots} />
+        <Reveal>
+          <h2 className="display max-w-3xl text-[1.85rem] sm:text-5xl">{s.useCases.title}</h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{s.useCases.lede}</p>
+        </Reveal>
+        <UseCases t={s.useCases} />
+      </section>
+
       {/* Team chart */}
       <section className="container-x py-12 sm:py-24">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
@@ -213,7 +239,8 @@ export function SimpleView({ locale }: { locale: Locale }) {
       </section>
 
       {/* Install */}
-      <section id="install" className="scroll-mt-24 container-x pb-12">
+      <section id="install" className="relative scroll-mt-24 container-x pb-12">
+        <FloatingBots bots={installBots} />
         <Reveal>
           <h2 className="display max-w-3xl text-[1.85rem] sm:text-5xl">{s.installTitle}</h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{s.installLede}</p>

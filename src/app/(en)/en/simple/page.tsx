@@ -5,7 +5,7 @@ import { SimpleView } from "@/views/SimpleView";
 export const metadata = pageMetadata("en", "/simple/", {
   title: "Simple",
   description: simplePage["en"].lede,
-  image: "/simple/hero-en.webp",
+  image: "/simple/og-en.png",
 });
 
 export default function Page() {
