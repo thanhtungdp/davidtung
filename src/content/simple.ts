@@ -2,8 +2,10 @@ import type { Locale } from "@/i18n/config";
 
 /** Install facts come from the Simple repo (README + install.sh). Keep them in sync. */
 export const simpleRepo = "https://github.com/thanhtungdp/bot-simple-hermes";
-const installGuide = `${simpleRepo}#install-on-your-server`;
-const hermesGuide = `${simpleRepo}/blob/main/docs/hermes.md`;
+const guides = {
+  vi: { install: `${simpleRepo}/blob/main/README.vi.md#cài-lên-máy-chủ`, hermes: `${simpleRepo}/blob/main/docs/hermes.vi.md` },
+  en: { install: `${simpleRepo}#install-on-your-server`, hermes: `${simpleRepo}/blob/main/docs/hermes.md` },
+};
 
 const commands = (domain: string) => `git clone ${simpleRepo}.git /opt/simple
 sudo /opt/simple/install.sh --domain ${domain} --prebuilt`;
@@ -11,6 +13,7 @@ sudo /opt/simple/install.sh --domain ${domain} --prebuilt`;
 type Shot = { src: string; alt: string; title: string; body: string };
 
 export type SimplePage = {
+  badge: string;
   titleA: string;
   titleHighlight: string;
   titleB: string;
@@ -28,12 +31,16 @@ export type SimplePage = {
   themesTitle: string;
   themesBody: string;
   themesAlt: string;
+  docsTitle: string;
+  docsLede: string;
+  docs: { title: string; body: string; href: string; cover: string; meta: string }[];
+  download: string;
   installTitle: string;
   installLede: string;
   needs: { label: string; value: string }[];
   agentTitle: string;
   agentBody: string;
-  agentPrompt: string;
+  agentOptions: { label: string; hint: string; prompt: string }[];
   agentNote: string;
   manualTitle: string;
   manualBody: string;
@@ -48,10 +55,11 @@ const img = (name: string, locale: Locale) => `/simple/${name}-${locale}.webp`;
 
 export const simplePage: Record<Locale, SimplePage> = {
   vi: {
+    badge: "Mã nguồn mở cho người dùng Hermes Agent",
     titleA: "Nơi người và",
     titleHighlight: "AI Agent",
     titleB: "làm việc cạnh nhau.",
-    lede: "Simple là một nơi làm việc chung cho người và nhân viên số Hermes. Một ứng dụng thay cho Slack, Teams, Zalo, WhatsApp, GrokBot, Airtable và NocoDB, dành cho đội ngũ hiện đại và công ty một người.",
+    lede: "Simple là mã nguồn mở, dành cho những ai đang dùng Hermes Agent. Người và nhân viên số Hermes làm việc chung một chỗ. Một ứng dụng thay cho Slack, Teams, Zalo, WhatsApp, GrokBot, Airtable và NocoDB, dành cho đội ngũ hiện đại và công ty một người.",
     install: "Cài lên máy chủ của bạn",
     book: "Đặt lịch tư vấn",
     heroAlt: "Nhóm chat nơi bot gửi bảng báo giá, và điện thoại hiện bot xin duyệt",
@@ -76,8 +84,15 @@ export const simplePage: Record<Locale, SimplePage> = {
     themesTitle: "Nhìn là quen, không phải học lại.",
     themesBody: "Chín giao diện theo kiểu Zalo, Messenger, WhatsApp, Telegram. Mỗi người chọn kiểu mình quen, dùng trên web, điện thoại và máy tính bảng.",
     themesAlt: "Chín giao diện của Simple",
+    docsTitle: "Hai tài liệu để bắt đầu.",
+    docsLede: "Tải về đọc trước, gửi cho đội trước khi triển khai.",
+    docs: [
+      { title: "Simple cho CEO", body: "Đồng nghiệp AI ngay trong nhóm chat: Simple làm gì, thay được gì, quyền và chi phí.", href: "/simple/Simple-cho-CEO-David-Tung.pdf", cover: "/simple/cover-ceo.webp", meta: "PDF · 11 trang" },
+      { title: "Sổ tay triển khai Simple", body: "Từ cài đặt tới bot làm việc thật: 30 ngày, 7 bước cho đội triển khai.", href: "/simple/So-tay-trien-khai-Simple-David-Tung.pdf", cover: "/simple/cover-impl.webp", meta: "PDF · 11 trang" },
+    ],
+    download: "Tải PDF",
     installTitle: "Chỉ cần một máy chủ đám mây là chạy.",
-    installLede: "Simple là mã nguồn mở, cài bằng một lệnh lên máy chủ của bạn. Dán đoạn bên dưới cho AI Agent (Claude Code, Codex, Cursor hoặc Hermes) đang mở trên máy chủ, nó tự làm phần còn lại.",
+    installLede: "Mã nguồn mở, cài bằng một lệnh lên máy chủ của bạn. Chọn đã có Hermes hay chưa, rồi dán đoạn gợi ý cho AI Agent (Claude Code, Codex, Cursor hoặc Hermes) đang mở trên máy chủ.",
     needs: [
       { label: "Máy chủ", value: "VPS Linux, chip Intel, AMD hoặc ARM" },
       { label: "Bộ nhớ", value: "Từ 2 GB" },
@@ -85,28 +100,34 @@ export const simplePage: Record<Locale, SimplePage> = {
       { label: "Tên miền", value: "Không bắt buộc. Chưa có thì dùng địa chỉ thử theo IP" },
     ],
     agentTitle: "Dán cho AI Agent",
-    agentBody: "Mở AI Agent ngay trên máy chủ, dán đoạn này và trả lời câu hỏi đầu tiên.",
-    agentPrompt: `Cài Simple lên máy chủ này. Simple là ứng dụng chat cho người và AI Agent Hermes.
+    agentBody: "Hướng dẫn chi tiết đã nằm trong GitHub, nên đoạn gợi ý chỉ cần ngắn.",
+    agentOptions: [
+      {
+        label: "Chưa có Hermes",
+        hint: "Agent cài cả Simple và Hermes trên cùng máy, bật Webapp (dashboard) của Hermes rồi đưa bạn địa chỉ để nối.",
+        prompt: `Cài Simple và Hermes Agent lên máy chủ này, rồi chuẩn bị để tôi nối hai bên.
 
-Đọc hướng dẫn này trước và làm đúng theo: ${installGuide}
+Làm đúng theo hai hướng dẫn:
+1. Simple: ${guides.vi.install}
+2. Hermes, cách A (cùng máy với Simple), bật Webapp ở cổng 9120: ${guides.vi.hermes}
 
-Hỏi tôi một điều và chờ tôi trả lời rồi mới làm: tên miền nào dùng cho Simple, đã trỏ về IP của máy này chưa? Nếu tôi chưa có tên miền, chạy lệnh cài không có --domain, bộ cài sẽ tự dùng địa chỉ thử dạng IP.sslip.io.
+Trước khi làm, hỏi tôi tên miền cho Simple. Chưa có thì bỏ --domain để bộ cài dùng địa chỉ IP.sslip.io.
+Hỏi tôi trước khi cài Docker hay đổi thứ đang chạy. Không in mật khẩu, khóa hay file .env. Khóa mô hình AI tôi tự gõ trong terminal.
 
-Quy tắc:
-- Hỏi tôi trước khi cài Docker, đổi tường lửa, Nginx, Caddy hay bất cứ thứ gì đang chạy.
-- Không in mật khẩu, khóa hay nội dung file .env.
-- Nếu /opt/simple đã có thì không xóa. Chạy lại lệnh cài là cập nhật bản mới, dữ liệu giữ nguyên.
+Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ sở hữu, địa chỉ Hermes để dán vào Simple, tên đăng nhập và lệnh để tôi xem mật khẩu.`,
+      },
+      {
+        label: "Đã có Hermes",
+        hint: "Agent chỉ cài Simple. Xong thì bạn vào Cài đặt, Kết nối agent để nối Hermes đang chạy.",
+        prompt: `Cài Simple lên máy chủ này, làm đúng theo hướng dẫn: ${guides.vi.install}
 
-Các bước:
-1. Kiểm tra máy: Linux, bộ nhớ từ 2 GB, có git, openssl, Docker với Compose v2, cổng 80 và 443 còn trống. Báo tôi những gì thấy.
-2. Thiếu Docker thì xin phép tôi rồi cài theo hướng dẫn chính thức tại https://docs.docker.com/engine/install/
-3. Nếu cổng 80 hoặc 443 đã có Nginx hay Caddy: hỏi tôi, rồi thêm --behind-proxy và trỏ tên miền vào 127.0.0.1:8080 như phần "Already running Nginx or Caddy" trong hướng dẫn.
-4. Cài bằng bản dựng sẵn:
-   git clone ${simpleRepo}.git /opt/simple
-   sudo /opt/simple/install.sh --domain <TÊN_MIỀN> --prebuilt
-5. Nếu lệnh báo lỗi, xem nhật ký bằng: cd /opt/simple && sudo docker compose logs --tail 50, sửa rồi chạy lại.
+Hermes của tôi đã chạy sẵn, không cài lại và không sửa Hermes.
+Trước khi làm, hỏi tôi tên miền cho Simple. Chưa có thì bỏ --domain để bộ cài dùng địa chỉ IP.sslip.io.
+Hỏi tôi trước khi cài Docker hay đổi thứ đang chạy. Không in mật khẩu, khóa hay file .env.
 
-Khi xong, chỉ trả lời tôi: địa chỉ Simple, link tạo tài khoản chủ sở hữu mà bộ cài in ra (chỉ dùng được một lần), và những gì đã thay đổi trên máy. Nhắc tôi vào Cài đặt để nối Hermes. Nếu tôi chưa có Hermes, hướng dẫn cài ở đây: ${hermesGuide}`,
+Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ sở hữu, và những gì đã đổi trên máy.`,
+      },
+    ],
     agentNote: "AI Agent sẽ chạy lệnh trên máy chủ. Đọc từng lệnh trước khi cho phép, và đừng dán mật khẩu hay khóa API vào khung chat của nó.",
     manualTitle: "Hoặc tự chạy hai lệnh",
     manualBody: "Đổi chat.congty.vn thành tên miền đã trỏ về máy chủ. Chưa có tên miền thì bỏ cả phần --domain chat.congty.vn.",
@@ -117,10 +138,11 @@ Khi xong, chỉ trả lời tôi: địa chỉ Simple, link tạo tài khoản c
     repo: "Xem mã nguồn",
   },
   en: {
+    badge: "Open source for Hermes Agent users",
     titleA: "Where people and",
     titleHighlight: "AI agents",
     titleB: "work side by side.",
-    lede: "Simple is one workspace for people and Hermes AI agents. One app to replace Slack, Teams, Zalo, WhatsApp, GrokBot, Airtable and NocoDB, built for modern teams and one-person companies.",
+    lede: "Simple is open source, built for anyone already running Hermes Agent. People and Hermes AI agents share one workspace. One app to replace Slack, Teams, Zalo, WhatsApp, GrokBot, Airtable and NocoDB, built for modern teams and one-person companies.",
     install: "Install on your server",
     book: "Book a call",
     heroAlt: "A group chat where a bot delivers a quote, and a phone showing the bot asking for approval",
@@ -145,8 +167,15 @@ Khi xong, chỉ trả lời tôi: địa chỉ Simple, link tạo tài khoản c
     themesTitle: "Familiar at first sight.",
     themesBody: "Nine themes in the style of Zalo, Messenger, WhatsApp and Telegram. Everyone picks their own, on web, phone and tablet.",
     themesAlt: "The nine Simple themes",
+    docsTitle: "Two guides to get started.",
+    docsLede: "Download them, read them first, and share them with your team before rollout. Both are in Vietnamese.",
+    docs: [
+      { title: "Simple for CEOs", body: "AI colleagues in the group chat: what Simple does, what it replaces, access and cost.", href: "/simple/Simple-cho-CEO-David-Tung.pdf", cover: "/simple/cover-ceo.webp", meta: "PDF · 11 pages · Vietnamese" },
+      { title: "Simple rollout handbook", body: "From install to bots doing real work: 30 days, 7 steps for the rollout team.", href: "/simple/So-tay-trien-khai-Simple-David-Tung.pdf", cover: "/simple/cover-impl.webp", meta: "PDF · 11 pages · Vietnamese" },
+    ],
+    download: "Download PDF",
     installTitle: "All you need is a cloud server.",
-    installLede: "Simple is open source and installs with one command on your own server. Paste the text below into an AI agent (Claude Code, Codex, Cursor or Hermes) running on that server, and it does the rest.",
+    installLede: "Open source, installed with one command on your own server. Pick whether you already run Hermes, then paste the prompt into an AI agent (Claude Code, Codex, Cursor or Hermes) on that server.",
     needs: [
       { label: "Server", value: "Linux VPS, Intel, AMD or ARM" },
       { label: "Memory", value: "2 GB or more" },
@@ -154,28 +183,34 @@ Khi xong, chỉ trả lời tôi: địa chỉ Simple, link tạo tài khoản c
       { label: "Domain", value: "Optional. Without one you get a test address from the IP" },
     ],
     agentTitle: "Paste into your AI agent",
-    agentBody: "Open an AI agent on the server, paste this, and answer its first question.",
-    agentPrompt: `Install Simple on this server. Simple is a chat app for people and Hermes AI agents.
+    agentBody: "The full steps live on GitHub, so the prompt stays short.",
+    agentOptions: [
+      {
+        label: "No Hermes yet",
+        hint: "The agent installs Simple and Hermes on the same machine, turns on the Hermes Webapp (dashboard) and gives you the address to connect.",
+        prompt: `Install Simple and Hermes Agent on this server, and get them ready for me to connect.
 
-Read this guide first and follow it exactly: ${installGuide}
+Follow these two guides exactly:
+1. Simple: ${guides.en.install}
+2. Hermes, Option A (same machine as Simple), with the Webapp on port 9120: ${guides.en.hermes}
 
-Ask me one thing and wait for my answer before you start: which domain is for Simple, and does it already point to this machine's IP? If I have no domain, run the installer without --domain and it will use a test address like IP.sslip.io.
+Before you start, ask me which domain is for Simple. If I have none, leave out --domain and the installer uses an IP.sslip.io address.
+Ask me before installing Docker or changing anything already running. Never print passwords, keys or .env files. I type the AI model key in the terminal myself.
 
-Hard rules:
-- Ask me before installing Docker or changing the firewall, Nginx, Caddy or anything already running.
-- Never print passwords, keys or the contents of .env files.
-- If /opt/simple already exists, do not delete it. Running the installer again updates Simple and keeps the data.
+When you finish, reply only with: the Simple address, the owner sign-up link, the Hermes address to paste into Simple, the username, and the command to see the password.`,
+      },
+      {
+        label: "I have Hermes",
+        hint: "The agent installs Simple only. Then open Settings, Agent connections, and connect the Hermes you already run.",
+        prompt: `Install Simple on this server, following this guide exactly: ${guides.en.install}
 
-What to do:
-1. Check the machine: Linux, 2 GB of memory or more, git, openssl, Docker with Compose v2, and whether ports 80 and 443 are free. Tell me what you found.
-2. If Docker is missing, ask me, then install it from the official guide at https://docs.docker.com/engine/install/
-3. If Nginx or Caddy already uses port 80 or 443: ask me, then add --behind-proxy and point the domain at 127.0.0.1:8080 as in "Already running Nginx or Caddy" in the guide.
-4. Install with the ready-made images:
-   git clone ${simpleRepo}.git /opt/simple
-   sudo /opt/simple/install.sh --domain <DOMAIN> --prebuilt
-5. If it fails, read the logs with: cd /opt/simple && sudo docker compose logs --tail 50, fix the cause and run it again.
+My Hermes already runs. Do not reinstall or change it.
+Before you start, ask me which domain is for Simple. If I have none, leave out --domain and the installer uses an IP.sslip.io address.
+Ask me before installing Docker or changing anything already running. Never print passwords, keys or .env files.
 
-When you finish, reply only with: the Simple address, the one-time owner sign-up link the installer printed, and what you changed on the machine. Remind me to open Settings and connect Hermes. If I have no Hermes yet, the guide is here: ${hermesGuide}`,
+When you finish, reply only with: the Simple address, the owner sign-up link, and what you changed on the machine.`,
+      },
+    ],
     agentNote: "The agent runs commands on your server. Read each command before you allow it, and never paste passwords or API keys into its chat.",
     manualTitle: "Or run two commands yourself",
     manualBody: "Replace chat.example.com with a domain that points to the server. No domain yet? Drop --domain chat.example.com entirely.",

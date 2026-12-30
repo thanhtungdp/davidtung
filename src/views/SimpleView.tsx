@@ -1,4 +1,4 @@
-import { Bot, Code, Server, ShieldCheck } from "lucide-react";
+import { Bot, Code, Download, Server, ShieldCheck } from "lucide-react";
 import { getDictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
 import { simplePage, simpleRepo } from "@/content/simple";
@@ -9,6 +9,7 @@ import { Tilt } from "@/components/motion/Tilt";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyBlock } from "@/components/ui/CopyBlock";
+import { PromptPicker } from "@/components/ui/PromptPicker";
 
 const pillarIcons = [Bot, ShieldCheck, Server];
 const pillarTints = ["bg-tint-orange", "bg-tint-lilac", "bg-tint-mint"];
@@ -30,7 +31,7 @@ export function SimpleView({ locale }: { locale: Locale }) {
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full bg-tint-mint px-3 py-1 text-sm font-bold">
                 <img src="/simple/icon.svg" alt="" className="size-5" />
-                Simple
+                {s.badge}
               </span>
             </Reveal>
             <h1 className="display mt-5 text-[2.1rem] sm:text-5xl xl:text-6xl">
@@ -148,6 +149,32 @@ export function SimpleView({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
+      {/* Guides to download */}
+      <section className="container-x pb-12 sm:pb-24">
+        <Reveal>
+          <h2 className="display max-w-3xl text-[1.85rem] sm:text-5xl">{s.docsTitle}</h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{s.docsLede}</p>
+        </Reveal>
+        <Stagger className="mt-8 grid gap-5 sm:mt-12 md:grid-cols-2">
+          {s.docs.map((d) => (
+            <StaggerItem key={d.href}>
+              <a href={d.href} download className="group flex h-full gap-5 rounded-[1.5rem] border border-line bg-elev p-4 transition-colors hover:border-fg/30 sm:p-5">
+                <img src={d.cover} alt="" loading="lazy" decoding="async" className="w-28 shrink-0 rounded-xl border border-line shadow-md sm:w-36" />
+                <div className="flex flex-col">
+                  <p className="text-xs font-semibold text-subtle">{d.meta}</p>
+                  <h3 className="mt-1 text-lg font-extrabold tracking-tight sm:text-xl">{d.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{d.body}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-brand">
+                    <Download className="size-4" aria-hidden="true" />
+                    {s.download}
+                  </span>
+                </div>
+              </a>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
       {/* Install */}
       <section id="install" className="scroll-mt-24 container-x pb-12">
         <Reveal>
@@ -169,7 +196,7 @@ export function SimpleView({ locale }: { locale: Locale }) {
             <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">{s.agentTitle}</h3>
             <p className="mt-2 text-muted">{s.agentBody}</p>
             <div className="mt-5">
-              <CopyBlock text={s.agentPrompt} label="Prompt" copyLabel={s.copy} copiedLabel={s.copied} maxHeight="26rem" />
+              <PromptPicker options={s.agentOptions} copyLabel={s.copy} copiedLabel={s.copied} />
             </div>
             <p className="mt-4 text-sm text-subtle">{s.agentNote}</p>
           </Reveal>
