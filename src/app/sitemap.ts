@@ -6,7 +6,7 @@ import { getSlugs } from "@/lib/content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/blog/", "/playbooks/", "/hermes/", "/about/", "/booking/", ...projects.map((p) => `/projects/${p.slug}/`)];
+  const pages = ["/", "/blog/", "/playbooks/", "/hermes/", "/simple/", "/about/", "/booking/", ...projects.map((p) => `/projects/${p.slug}/`)];
   const entry = (path: string, available: readonly Locale[]) =>
     available.map((l) => ({
       url: siteUrl + localePath(l, path),
