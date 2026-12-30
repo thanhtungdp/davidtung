@@ -153,7 +153,7 @@ export function MobileTabBar({ locale, t, projects }: { locale: Locale; t: Dicti
               <ul className="mt-2 grid grid-cols-2 gap-2">
                 {projects.map((pr, i) => (
                   <motion.li key={pr.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }}>
-                    <Link href={p(`/projects/${pr.slug}/`)} className="block h-full rounded-2xl bg-elev/70 p-3 active:scale-[0.98]">
+                    <Link href={p(pr.path ?? `/projects/${pr.slug}/`)} className="block h-full rounded-2xl bg-elev/70 p-3 active:scale-[0.98]">
                       <p className="text-[11px] font-semibold text-subtle">{pr.tag}</p>
                       <p className="mt-0.5 font-bold leading-tight">{pr.name}</p>
                       <p className="mt-1 text-xs font-bold text-brand">{pr.metric}</p>

@@ -6,6 +6,7 @@ import { Marquee } from "@/components/motion/Marquee";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Swoosh } from "@/components/motion/Swoosh";
 import { Tilt } from "@/components/motion/Tilt";
+import { OrgChartArt } from "@/components/mockups/OrgChartArt";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyBlock } from "@/components/ui/CopyBlock";
@@ -138,8 +139,23 @@ export function SimpleView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* Team chart */}
+      <section className="container-x py-12 sm:py-24">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <Reveal>
+            <h2 className="display text-[1.85rem] sm:text-5xl">{s.orgTitle}</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-base leading-relaxed text-muted sm:text-lg">{s.orgBody}</p>
+          </Reveal>
+        </div>
+        <div className="mt-8 sm:mt-12">
+          <OrgChartArt t={s.org} />
+        </div>
+      </section>
+
       {/* Themes */}
-      <section className="container-x grid items-center gap-10 py-12 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="container-x grid items-center gap-10 pb-12 sm:pb-24 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <h2 className="display text-[1.85rem] sm:text-5xl">{s.themesTitle}</h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{s.themesBody}</p>

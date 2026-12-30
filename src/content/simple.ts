@@ -12,6 +12,10 @@ sudo /opt/simple/install.sh --domain ${domain} --prebuilt`;
 
 type Shot = { src: string; alt: string; title: string; body: string };
 
+export type OrgSeat = { role: string; holder: string; bot?: boolean };
+export type OrgDept = { name: string; tint: "sky" | "orange" | "mint" | "lilac" | "butter"; seats: OrgSeat[] };
+export type OrgChartCopy = { live: string; draft: string; person: string; bot: string; message: string; call: string; top: OrgDept; departments: OrgDept[] };
+
 export type SimplePage = {
   badge: string;
   titleA: string;
@@ -28,6 +32,9 @@ export type SimplePage = {
   shotsTitle: string;
   shotsLede: string;
   shots: Shot[];
+  orgTitle: string;
+  orgBody: string;
+  org: OrgChartCopy;
   themesTitle: string;
   themesBody: string;
   themesAlt: string;
@@ -81,6 +88,23 @@ export const simplePage: Record<Locale, SimplePage> = {
       { src: img("call", "vi"), alt: "Gọi thoại với bot", title: "Gọi thoại với bot", body: "Nói như gọi điện, cuộc gọi được lưu lại thành tin nhắn." },
       { src: img("topics", "vi"), alt: "Một nhóm chia thành nhiều chủ đề", title: "Chủ đề, trả lời nhanh, ghim", body: "Chia nhóm thành chủ đề như Telegram, vuốt để trả lời, bảng ghim cho cả nhóm." },
     ],
+    orgTitle: "Sơ đồ đội ngũ: người và bot trên cùng một sơ đồ.",
+    orgBody: "Vẽ bộ phận, đặt ghế cho người và cho bot. Bấm vào ai đang ngồi ghế là nhắn hoặc gọi được ngay. Sửa trên bản nháp, xong mới áp dụng cho cả công ty.",
+    org: {
+      live: "Đang dùng",
+      draft: "Bản nháp",
+      person: "Người",
+      bot: "Bot",
+      message: "Nhắn",
+      call: "Gọi",
+      top: { name: "Ban điều hành", tint: "butter", seats: [{ role: "Giám đốc", holder: "Minh Anh" }, { role: "Bản tin sáng", holder: "Bot Trợ Lý", bot: true }] },
+      departments: [
+        { name: "Kinh doanh", tint: "sky", seats: [{ role: "Trưởng kinh doanh", holder: "Lan" }, { role: "Bán hàng", holder: "Quân" }, { role: "Báo giá", holder: "Bot Báo Giá", bot: true }] },
+        { name: "Sản xuất", tint: "orange", seats: [{ role: "Trưởng sản xuất", holder: "Hùng" }, { role: "Kế hoạch sản xuất", holder: "Bot Kế Hoạch", bot: true }] },
+        { name: "Kho", tint: "mint", seats: [{ role: "Trưởng kho", holder: "Tâm" }, { role: "Tồn kho, phiếu kho", holder: "Bot Kho Hàng", bot: true }] },
+        { name: "Tài chính và Hành chính", tint: "lilac", seats: [{ role: "Kế toán trưởng", holder: "Hạnh" }, { role: "Tiền vào, công nợ", holder: "Bot Kế Toán", bot: true }] },
+      ],
+    },
     themesTitle: "Nhìn là quen, không phải học lại.",
     themesBody: "Chín giao diện theo kiểu Zalo, Messenger, WhatsApp, Telegram. Mỗi người chọn kiểu mình quen, dùng trên web, điện thoại và máy tính bảng.",
     themesAlt: "Chín giao diện của Simple",
@@ -164,6 +188,23 @@ Khi xong, chỉ trả lời: địa chỉ Simple, link tạo tài khoản chủ 
       { src: img("call", "en"), alt: "A voice call with a bot", title: "Voice calls with bots", body: "Talk like on the phone, and the call is kept as messages." },
       { src: img("topics", "en"), alt: "One group split into topics", title: "Topics, swipe to reply, pins", body: "Split a group into topics like Telegram, swipe to reply, and a shared board of pins." },
     ],
+    orgTitle: "Team chart: people and bots on one chart.",
+    orgBody: "Draw departments and give seats to people and to bots. Tap whoever holds a seat to message or call them. Edit a draft, then publish it to the whole company.",
+    org: {
+      live: "Live",
+      draft: "Draft",
+      person: "Person",
+      bot: "Bot",
+      message: "Message",
+      call: "Call",
+      top: { name: "Leadership", tint: "butter", seats: [{ role: "CEO", holder: "Minh Anh" }, { role: "Morning briefing", holder: "Assistant Bot", bot: true }] },
+      departments: [
+        { name: "Sales", tint: "sky", seats: [{ role: "Head of sales", holder: "Lan" }, { role: "Sales", holder: "Quân" }, { role: "Quotes", holder: "Quote Bot", bot: true }] },
+        { name: "Production", tint: "orange", seats: [{ role: "Head of production", holder: "Hùng" }, { role: "Production planning", holder: "Planning Bot", bot: true }] },
+        { name: "Warehouse", tint: "mint", seats: [{ role: "Warehouse lead", holder: "Tâm" }, { role: "Stock and slips", holder: "Stock Bot", bot: true }] },
+        { name: "Finance and Admin", tint: "lilac", seats: [{ role: "Chief accountant", holder: "Hạnh" }, { role: "Payments and receivables", holder: "Accounting Bot", bot: true }] },
+      ],
+    },
     themesTitle: "Familiar at first sight.",
     themesBody: "Nine themes in the style of Zalo, Messenger, WhatsApp and Telegram. Everyone picks their own, on web, phone and tablet.",
     themesAlt: "The nine Simple themes",
@@ -220,4 +261,10 @@ When you finish, reply only with: the Simple address, the owner sign-up link, an
     copied: "Copied",
     repo: "View source",
   },
+};
+
+/** Entry for the "Dự án" menu (desktop mega menu and mobile sheet). */
+export const simpleNav: Record<Locale, { name: string; tag: string; summary: string; metric: string }> = {
+  vi: { name: "Simple", tag: "Mã nguồn mở", summary: "Người và AI Agent Hermes làm việc trong cùng nhóm chat, trên máy chủ của bạn.", metric: "Cài bằng 1 lệnh" },
+  en: { name: "Simple", tag: "Open source", summary: "People and Hermes AI agents work in one group chat, on your own server.", metric: "One-command install" },
 };

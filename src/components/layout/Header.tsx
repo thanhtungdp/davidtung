@@ -12,7 +12,8 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-export type NavProject = { slug: string; name: string; tag: string; summary: string; metric: string };
+/** `path` overrides the default `/projects/<slug>/` link, e.g. for product pages like /simple/. */
+export type NavProject = { slug: string; name: string; tag: string; summary: string; metric: string; path?: string };
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -73,7 +74,7 @@ export function Header({ locale, t, projects }: { locale: Locale; t: Dictionary[
               aria-controls="mega-cases"
               onClick={() => setMega((v) => !v)}
               className={`flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-medium xl:px-4 xl:text-[15px] transition-colors hover:bg-sunken ${
-                isActive(p("/projects/")) ? "text-brand" : ""
+                isActive(p("/projects/")) || projects.some((pr) => pr.path && isActive(p(pr.path))) ? "text-brand" : ""
               }`}
             >
               {t.cases}
@@ -138,7 +139,7 @@ export function Header({ locale, t, projects }: { locale: Locale; t: Dictionary[
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 + i * 0.04, duration: 0.4, ease }}
                   >
-                    <Link href={p(`/projects/${pr.slug}/`)} className="group block h-full rounded-2xl p-5 transition-colors hover:bg-sunken">
+                    <Link href={p(pr.path ?? `/projects/${pr.slug}/`)} className="group block h-full rounded-2xl p-5 transition-colors hover:bg-sunken">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold uppercase tracking-wider text-subtle">{pr.tag}</span>
                         <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand">{pr.metric}</span>
